@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse fictional job listings that accept candidates with zero or one year of experience.">
+  <title>Fresher job feed</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <h1>Fresher job feed</h1>
+      <p>Find roles that accept candidates with zero or one year of experience.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="filters" class="filters" role="search" aria-label="Filter jobs">
+      <div class="field">
+        <label for="query">Role</label>
+        <input type="search" id="query" name="q" placeholder="e.g. Data Analyst" autocomplete="off" disabled>
+      </div>
+      <div class="field">
+        <label for="city">City</label>
+        <select id="city" name="city" disabled>
+          <option value="">All cities</option>
+        </select>
+      </div>
+      <button id="clear" type="reset" class="clear" disabled>Clear filters</button>
+    </form>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-header">
+        <h2 id="results-title">Open roles</h2>
+        <p id="status" role="status">Loading jobs…</p>
+      </div>
+      <noscript><p>Enable JavaScript to browse and filter jobs.</p></noscript>
+      <ul id="jobs" class="job-list"></ul>
+      <button id="more" type="button" class="more" hidden>Show more roles</button>
+    </section>
+  </main>
+
+  <footer class="container footer">Sample feed · All job listings are fictional.</footer>
+
+  <template id="job-card">
+    <li class="job-card">
+      <h3 class="title"></h3>
+      <p class="company"></p>
+      <div class="meta">
+        <span class="location"></span>
+        <span class="experience"></span>
+      </div>
+      <time class="date"></time>
+    </li>
+  </template>
+</body>
+</html>
