@@ -28,6 +28,14 @@ Ran `pytest -q` from the inner `job-feed-starter` folder. It failed at collectio
 - In `web/app.js`, `applyFilters` combines the city and title filters and resets the visible results. `appendJobs` renders up to 12 cards at a time, updates the displayed count, and supports loading more. The module also handles clear, empty results and data-loading errors.
 - `.github/workflows/pages.yml` builds the static files and deploys them through GitHub Pages. `.gitignore` excludes the generated site and local Python caches.
 
-## 5. Verify and record limits
+## 5. Verify the tests, API and static build
 
-`pytest -q` passed all three supplied tests. Compared SHA-256 hashes of `tests/test_feed.py` and `data/jobs.json` before and after the edits to confirm both files stayed byte-for-byte identical. The starter instructions describe two alternative tracks. This implementation includes both at the applicant's request. Beep's hidden tests are run by the reviewer.
+- `pytest -q` passed all three supplied tests. The local AnyIO pytest plugin emitted one deprecation warning. SHA-256 hashes confirmed that `tests/test_feed.py` and `data/jobs.json` stayed byte-for-byte identical.
+- Verified the API over HTTP. The unfiltered request returned 164 fresher roles newest first. `GET /jobs?city=Pune&q=analyst` returned one Data Analyst role. Mixed case and URL-encoded spaces produced the same match. An unmatched query returned an empty JSON array. Also checked HTTP 404 and 405 responses.
+- Checked the Python search directly for a city alias, the `fresher_only=False` option, and preservation of the input records. Verified the generated `dist/jobs.json` matches the Python search output and checked the JavaScript syntax with Node.js.
+
+## 6. Publish and verify the live page
+
+- Pushed the source to a public repository. The first deployment ran before Pages was enabled. Set **GitHub Actions** as the Pages source and reran successfully. [Public repository](https://github.com/DarshanKumarGP/beep-job-feed)
+- Opened the live feed in a browser and checked a 390 px mobile viewport and a 1280 px desktop viewport. Confirmed one and two card columns respectively. Checked the combined Pune and analyst filters, empty results, clear filters and loading the next 12 roles. [Live frontend](https://darshankumargp.github.io/beep-job-feed/)
+- The brief asks the applicant to select one track. This repository implements both at the applicant's request. GitHub Pages hosts the frontend, and the Python API runs locally. Beep's hidden tests are run by the reviewer.

@@ -2,6 +2,8 @@
 
 The Python feed cleans 325 fictional posts from `data/jobs.json`. The HTTP API and static site use the same cleaned data and newest-first order.
 
+[Open the live fresher job feed](https://darshankumargp.github.io/beep-job-feed/).
+
 ## Run the starter tests
 
 From the folder that contains `pytest.ini`:
