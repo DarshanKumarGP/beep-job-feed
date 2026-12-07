@@ -1,37 +1,35 @@
 # Fresher job feed
 
-The Python feed cleans 325 fictional posts from `data/jobs.json`. The HTTP API and static site use the same cleaned data and newest-first order.
+**Beep engineering task · Frontend track**
 
-[Open the live fresher job feed](https://darshankumargp.github.io/beep-job-feed/).
+Browse fictional roles that accept candidates with zero or one year of experience. The mobile-first page lets you filter by city and role title. Listings are shown newest first. [Live job feed](https://darshankumargp.github.io/beep-job-feed/)
 
-## Run the starter tests
+## Run locally
 
-From the folder that contains `pytest.ini`:
+Run the commands from the repository root. The site build and local API use the Python standard library. The tests require pytest.
 
-```console
-python -m pip install pytest
-pytest -q
-```
-
-## Run the search API
-
-```console
-python -m jobfeed.api --port 8000
-```
-
-Open `http://127.0.0.1:8000/jobs?city=Pune&q=analyst`. Both query parameters are optional. `city` matches a normalized city name and `q` matches a case-insensitive substring of the job title. The response is a JSON array of fresher roles, newest first.
-
-Python callers can also use `search(jobs, fresher_only=False)` to include jobs with other experience requirements. The API and frontend require only Python's standard library to run or build.
-
-## Preview the mobile-first feed
+### Preview the frontend
 
 ```console
 python -m jobfeed.build_site
 python -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
-Open `http://127.0.0.1:8080/`. The build reads `data/jobs.json` and writes the cleaned listing data alongside the site assets in `dist/`. The browser filters that data by city and role title.
+Open `http://127.0.0.1:8080/`. The build uses the cleaned feed from `data/jobs.json` and writes the static site to `dist/`. GitHub Actions builds and deploys that directory to GitHub Pages.
 
-The included GitHub Actions workflow builds `dist/` and publishes it when GitHub Pages uses **GitHub Actions** as its source. GitHub Pages serves the static frontend. Run `jobfeed.api` separately to use the Python endpoint.
+### Run the supplied tests
 
-See [NOTES.md](NOTES.md) for the assignment notes and [WORK_LOG.md](WORK_LOG.md) for the implementation and verification details.
+```console
+python -m pip install pytest
+pytest -q
+```
+
+### Run the search API
+
+```console
+python -m jobfeed.api --port 8000
+```
+
+Open `http://127.0.0.1:8000/jobs?city=Pune&q=analyst`. The API returns a JSON array of fresher roles, newest first. Both filters are optional. `city` matches a normalized city name, and `q` matches a case-insensitive substring of the title.
+
+See the changes and deployment scope in the [submission notes](NOTES.md).

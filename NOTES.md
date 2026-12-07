@@ -1,9 +1,9 @@
-# Notes
-The pytest console command could not import the local `jobfeed` package. `pytest.ini` adds the repo root.
-City aliases were case-sensitive. City cleanup now folds case and whitespace before lookup.
-Experience ranges used the upper number. The parser now takes the lowest numeric requirement.
-Deduplication compared raw fields. It now keeps the first match by normalized company, title and city, regardless of URL.
-Added case-insensitive search and a newest-first JSON endpoint at `GET /jobs`.
-Built a mobile-first filterable feed using data exported by the same Python search.
-Kept the supplied tests and dataset. Replaced raw duplicate keys and the upper-bound parser.
-The static site runs independently. The Python API is available to run locally.
+# Submission notes
+
+- `pytest -q` could not import `jobfeed`. Added the repository root to pytest's import path.
+- City aliases were case-sensitive. Normalized case and whitespace before lookup.
+- Discarded the upper-bound experience check and raw duplicate keys. The feed now uses the lowest experience value and keeps the first match by normalized company, title and city.
+- Built and deployed a mobile-first feed with city and role filters using the cleaned starter data.
+- Split the Pages workflow into build and deploy jobs after a deployment could not find the newly uploaded artifact.
+- Added `GET /jobs` for local use. GitHub Pages hosts the static frontend.
+- All three supplied tests passed. Beep runs its hidden tests separately.

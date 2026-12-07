@@ -1,4 +1,24 @@
+# Python bytecode and test output
 __pycache__/
+*.py[cod]
 .pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments and local settings
 .venv/
-dist/
+venv/
+.env
+.env.*
+!.env.example
+
+# Generated frontend
+/dist/
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
